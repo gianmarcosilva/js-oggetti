@@ -14,12 +14,27 @@ const squadraCalcetto = {
     { nome: 'Galli', numero: 10, ruolo: 'attaccante' },
   ],
 };
-
 /*
-  STEPS
-  1 - Preparazione: quali dati ho già e che cosa devo stampare?
-  2 -
-  3 -
+STEPS
+  1 - Preparazione: leggo le proprietà principali di squadraCalcetto e dell'oggetto annidato allenatore
+  2 - Elaborazione: scorro l'array squadraCalcetto.giocatori per leggere numero, nome e ruolo di ciascun giocatore
+  3 - Output: stampo in console nome squadra, dati dell'allenatore, rosa completa e l'elenco filtrato per ruolo
 */
 
 // # Il tuo codice
+console.log(`${squadraCalcetto.nome} (${squadraCalcetto.citta})`);
+console.log(`Allenatore: ${squadraCalcetto.allenatore.nome} ${squadraCalcetto.allenatore.cognome} (${squadraCalcetto.allenatore.anniEsperienza} anni di esperienza)`);
+
+console.log('Rosa giocatori:');
+for (let i = 0; i < squadraCalcetto.giocatori.length; i++) {
+  const giocatore = squadraCalcetto.giocatori[i];
+  console.log(`#${giocatore.numero} - ${giocatore.nome} (${giocatore.ruolo})`);
+}
+
+console.log('Attaccanti:');
+for (let i = 0; i < squadraCalcetto.giocatori.length; i++) {
+  const giocatore = squadraCalcetto.giocatori[i];
+  if (giocatore.ruolo === 'attaccante') {
+    console.log(giocatore.nome);
+  }
+}
