@@ -11,9 +11,23 @@ const meteoMilano = {
 
 /*
   STEPS
-  1 - Preparazione: quali elementi della pagina mi servono?
-  2 -
-  3 -
+  1 - Preparazione: seleziono dal DOM la select, il pulsante Mostra e il paragrafo del risultato
+  2 - Evento: aggiungo un ascoltatore di click al pulsante che legge il value scelto nella select
+  3 - Output: recupero il dato da meteoMilano con le quadre e stampo il risultato (oppure "dato non disponibile" se undefined)
 */
 
 // # Il tuo codice
+const selectMeteo = document.querySelector('select');
+const bottoneMostra = document.querySelector('button');
+const paragrafoRisultato = document.querySelector('p');
+
+bottoneMostra.addEventListener('click', function () {
+  const chiaveScelta = selectMeteo.value;
+  const valoreDato = meteoMilano[chiaveScelta];
+
+  if (valoreDato === undefined) {
+    paragrafoRisultato.innerText = `${chiaveScelta}: dato non disponibile`;
+  } else {
+    paragrafoRisultato.innerText = `${chiaveScelta}: ${valoreDato}`;
+  }
+});
