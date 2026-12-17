@@ -18,9 +18,28 @@ const raccoltaZucchine = [
 
 /*
   STEPS
-  1 - Preparazione: quali dati ho già e che cosa devo stampare?
-  2 -
-  3 -
+  1 - Preparazione: inizializzo a 0 i contatori pesoTotale, pesoCorte (< 15 cm) e pesoLunghe (>= 15 cm)
+  2 - Elaborazione: scorro raccoltaZucchine con un ciclo for, sommo ogni peso al totale e lo divido nei due gruppi in base alla lunghezza
+  3 - Output: stampo in console il peso totale del raccolto e il peso separato dei due gruppi di zucchine
 */
 
 // # Il tuo codice
+let pesoTotale = 0;
+let pesoCorte = 0;
+let pesoLunghe = 0;
+
+for (let i = 0; i < raccoltaZucchine.length; i++) {
+  const zucchina = raccoltaZucchine[i];
+  pesoTotale += zucchina.peso;
+
+  if (zucchina.lunghezza < 15) {
+    pesoCorte += zucchina.peso;
+  } else {
+    pesoLunghe += zucchina.peso;
+  }
+}
+
+console.log(`Peso totale: ${pesoTotale} g`);
+console.log(`Peso zucchine corte (< 15 cm): ${pesoCorte} g`);
+console.log(`Peso zucchine lunghe (>= 15 cm): ${pesoLunghe} g`);
+
