@@ -11,9 +11,36 @@ const rubricaContatti = [
 
 /*
   STEPS
-  1 - Preparazione: quali elementi della pagina mi servono?
-  2 -
-  3 -
+  1 - Preparazione: seleziono dal DOM l'input del nome, il pulsante Cerca e il paragrafo per il risultato
+  2 - Evento: al click sul pulsante leggo il testo inserito e cerco una corrispondenza nell'array rubricaContatti
+  3 - Output: mostro in pagina i dati del contatto trovato (gestendo l'assenza dell'email) oppure "Contatto non trovato"
 */
 
 // # Il tuo codice
+const inputNome = document.querySelector('input');
+const bottoneCerca = document.querySelector('button');
+const risultato = document.querySelector('p');
+
+bottoneCerca.addEventListener('click', function () {
+  const nomeCercato = inputNome.value.trim().toLowerCase();
+  let contattoTrovato = null;
+
+  for (let i = 0; i < rubricaContatti.length; i++) {
+    if (rubricaContatti[i].nome.toLowerCase() === nomeCercato) {
+      contattoTrovato = rubricaContatti[i];
+      break;
+    }
+  }
+
+  if (contattoTrovato) {
+    let testo = `${contattoTrovato.nome} — Tel: ${contattoTrovato.telefono}`;
+    if (contattoTrovato.email) {
+      testo += ` — Email: ${contattoTrovato.email}`;
+    } else {
+      testo += ` — Email: non disponibile`;
+    }
+    risultato.innerText = testo;
+  } else {
+    risultato.innerText = 'Contatto non trovato';
+  }
+});
