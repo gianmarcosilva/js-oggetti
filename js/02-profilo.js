@@ -11,9 +11,18 @@ const profiloUtente = {
 
 /*
   STEPS
-  1 - Preparazione: quali dati ho già e che cosa devo stampare?
-  2 -
-  3 -
+  1 - Preparazione: leggo i dati iniziali da profiloUtente e stampo la prima frase in console
+  2 - Elaborazione: aggiorno la proprietà citta, aggiungo email ed elimino telefono con delete
+  3 - Output: stampo in console la nuova frase, il valore di telefono (undefined) e l'oggetto aggiornato
 */
 
 // # Il tuo codice
+console.log(`${profiloUtente.nome} vive a ${profiloUtente.citta}, telefono ${profiloUtente.telefono}`);
+
+profiloUtente.citta = 'Bologna';
+profiloUtente.email = 'giulia@esempio.it';
+delete profiloUtente.telefono;
+
+console.log(`${profiloUtente.nome} vive a ${profiloUtente.citta}, email ${profiloUtente.email}`);
+console.log(profiloUtente.telefono);
+console.log(profiloUtente);
